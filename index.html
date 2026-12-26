@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Birthday Surprise</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    padding: 24px; font-family: Arial, sans-serif; color: #3b2345;
+    background: linear-gradient(135deg, #ffe0ec, #e7dcff, #d9f5ff);
+  }
+  .card {
+    width: min(100%, 440px); padding: 32px 24px; text-align: center;
+    background: rgba(255,255,255,.88); border-radius: 24px;
+    box-shadow: 0 14px 40px rgba(80, 45, 100, .16);
+  }
+  .balloons { font-size: 42px; margin-bottom: 8px; }
+  h1 { margin: 8px 0 10px; color: #a33b78; }
+  p { line-height: 1.5; }
+  label { display: block; text-align: left; margin: 14px 0 6px; font-weight: bold; }
+  input {
+    width: 100%; padding: 13px; border: 1px solid #d8bfd2;
+    border-radius: 12px; font-size: 16px; background: white;
+  }
+  button {
+    width: 100%; margin-top: 20px; padding: 14px; border: 0;
+    border-radius: 12px; background: #b33e83; color: white;
+    font-size: 16px; font-weight: bold; cursor: pointer;
+  }
+  #result { display: none; margin-top: 22px; padding: 18px; border-radius: 16px; background: #fff0f7; }
+  #result h2 { color: #a52f76; }
+  .small { font-size: 13px; color: #765f78; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="balloons" aria-hidden="true">🎈🎉🎈</div>
+    <h1>A Little Birthday Surprise!</h1>
+    <p>Enter your birthday details to open your surprise.</p>
+
+    <form id="birthdayForm">
+      <label for="day">Birth date</label>
+      <input id="day" type="number" min="1" max="31" placeholder="Enter day (1–31)" required>
+      <label for="month">Birth month</label>
+      <input id="month" type="number" min="1" max="12" placeholder="Enter month (1–12)" required>
+      <button type="submit">Open my surprise 💌</button>
+    </form>
+
+    <section id="result" aria-live="polite">
+      <div style="font-size:36px">💖🎂🌷</div>
+      <h2>Happy Birthday, my Pritam!</h2>
+      <p>God bless you. May your day be filled with happiness, laughter and beautiful memories!</p>
+    </section>
+    <p class="small">Your date details are checked on this page and are not sent anywhere.</p>
+  </main>
+<script>
+  document.getElementById('birthdayForm').addEventListener('submit', function(event) {
+    event.preventDefault();
+    const day = Number(document.getElementById('day').value);
+    const month = Number(document.getElementById('month').value);
+    const result = document.getElementById('result');
+
+    if (day === 15 && month === 4) {
+      result.style.display = 'block';
+      result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } else {
+      result.style.display = 'none';
+      alert('That date does not unlock this birthday surprise. Please check the details!');
+    }
+  });
+</script>
+</body>
+</html>
